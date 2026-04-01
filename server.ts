@@ -104,9 +104,11 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-  });
+  if (!process.env.VERCEL) {
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Server running on http://localhost:${PORT}`);
+    });
+  }
 }
 
 startServer().catch(err => {
@@ -114,7 +116,9 @@ startServer().catch(err => {
   // Fallback to ensure port is bound
   const fallbackApp = express();
   fallbackApp.get("*", (req, res) => res.send("Server is starting or failed to start. Please reload."));
-  fallbackApp.listen(PORT, "0.0.0.0");
+  if (!process.env.VERCEL) {
+    fallbackApp.listen(PORT, "0.0.0.0");
+  }
 });
 
 export default app;
