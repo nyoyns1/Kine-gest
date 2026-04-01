@@ -12,6 +12,7 @@ import Login from './views/Login';
 import Register from './views/Register';
 import PatientDetail from './views/PatientDetail';
 import PatientPortal from './views/PatientPortal';
+import Checkout from './views/Checkout';
 import { AppProvider, useStore } from './store';
 import { PatientCategory, AppointmentType, UserRole, UserPermission } from './types';
 import { Settings, LogOut, User as UserIcon, ShieldAlert, User, Mail, Phone, MapPin, CreditCard, Calendar, Stethoscope, AlertCircle, X, Menu } from 'lucide-react';
@@ -663,6 +664,7 @@ const Layout = () => {
     return (
       <div className="min-h-screen bg-slate-50">
         <Routes>
+          <Route path="/checkout" element={<Checkout />} />
           <Route path="/*" element={<PatientPortal />} />
         </Routes>
         <Toast />
@@ -742,6 +744,7 @@ const Layout = () => {
             <Route path="/billing" element={(currentUser.permissions || []).includes(UserPermission.MANAGE_BILLING) ? <Billing /> : <Agenda />} />
             <Route path="/stats" element={(currentUser.permissions || []).includes(UserPermission.VIEW_STATS) ? <Stats /> : <Agenda />} />
             <Route path="/admin" element={(currentUser.permissions || []).includes(UserPermission.MANAGE_USERS) ? <Admin /> : <Agenda />} />
+            <Route path="/checkout" element={<Checkout />} />
           </Routes>
         </div>
       </main>

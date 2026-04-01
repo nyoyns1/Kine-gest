@@ -394,7 +394,17 @@ const PatientPortal: React.FC = () => {
                               {inv.status}
                             </span>
                           </td>
-                          <td className="px-6 py-4 text-right">
+                          <td className="px-6 py-4 text-right flex items-center justify-end gap-2">
+                            {inv.status !== 'Payé' && (
+                              <button 
+                                onClick={() => navigate('/checkout', { state: { invoice: inv } })}
+                                className="p-2 text-emerald-600 hover:bg-emerald-50 rounded-xl transition-colors flex items-center gap-1 text-xs font-bold"
+                                title="Payer maintenant"
+                              >
+                                <CreditCard size={18} />
+                                <span className="hidden sm:inline">Payer</span>
+                              </button>
+                            )}
                             <button className="p-2 text-sky-600 hover:bg-sky-50 rounded-xl transition-colors">
                               <Download size={18} />
                             </button>
